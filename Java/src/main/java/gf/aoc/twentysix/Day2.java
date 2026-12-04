@@ -6,11 +6,11 @@ import java.util.stream.Collectors;
 public class Day2 implements Day {
     public static String Pattern = "roygbv";
 
-    public String ProcessPart1(String Input) {
+    public String processPart1(String input) {
         var currentColor = new Color('r');
         Integer distanceTraveled = 0;
 
-        for(char nextColor : Input.toCharArray()){
+        for(char nextColor : input.toCharArray()){
             distanceTraveled += currentColor.getDistance(nextColor);
             currentColor = new Color(nextColor);
         }
@@ -18,12 +18,12 @@ public class Day2 implements Day {
         return distanceTraveled.toString();
     }
 
-    public String ProcessPart2(String Input) {
+    public String processPart2(String Input) {
         var maximisedInput = rerangeAndMaximise(Input);
         String maximisedInputAsString = Arrays.stream(maximisedInput)
                 .map(String::valueOf)
                 .collect(Collectors.joining());
-        var maxdist = this.ProcessPart1(maximisedInputAsString);
+        var maxdist = this.processPart1(maximisedInputAsString);
         return maximisedInputAsString + " " + maxdist;
     }
 

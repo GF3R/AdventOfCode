@@ -5,8 +5,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class Day1 implements Day  {
 
-    public String ProcessPart1(String Input){
-        var lines = Arrays.stream(Input.split("\n")).map(Integer::parseInt).toList();
+    public String processPart1(String input){
+        var lines = Arrays.stream(input.split("\n")).map(Integer::parseInt).toList();
         var dict = new HashMap<Integer, AtomicInteger>();
         for (var line : lines){
             if(dict.containsKey(line)){
@@ -28,7 +28,7 @@ public class Day1 implements Day  {
         return String.valueOf(sum);
     }
 
-    public String ProcessPart2(String Input){
+    public String processPart2(String Input){
         var lines = Arrays.stream(Input.split("\n")).map(Integer::parseInt).toList();
         var dict = new HashMap<Integer, AtomicInteger>();
         for (var line : lines){
