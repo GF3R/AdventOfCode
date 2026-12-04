@@ -1,5 +1,6 @@
-package gf.aoc.twentysix;
+package gf.aoc.twentysix.day3;
 
+import gf.aoc.twentysix.Day;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Singular;

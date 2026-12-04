@@ -1,11 +1,12 @@
-package gf.aoc.twentysix;
+package gf.aoc.twentysix.day3;
+import gf.aoc.twentysix.Day;
 import lombok.Builder;
 import lombok.Getter;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class Day3_part2 implements Day{
+public class Day3_part2 implements Day {
     @Override
     public String processPart2(String Input) {
         var grid = new CharGrid(Input);

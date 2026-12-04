@@ -1,8 +1,10 @@
-package gf.aoc.twentysix;
+package gf.aoc.twentysix.day3;
+
+import gf.aoc.twentysix.Day;
 
 import java.util.*;
 
-public class Day3_part2b implements Day{
+public class Day3_part2b implements Day {
     @Override
     public String processPart2(String input) {
         var lines = input.split("\\n");
