@@ -2,10 +2,7 @@ package gf.aoc.twentysix;
 import lombok.Builder;
 import lombok.Getter;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Day3_part2 implements Day{
@@ -87,8 +84,10 @@ public class Day3_part2 implements Day{
 
                     for (var checked : checkedLines) {
                         if (line.formsSquareWith(checked)) {
-                            actualSquare.add(PossibleSquareWithLines.builder().LineOne(checked).LineTwo(line).squareSize(line.lineLength).build());
-
+                            var square = PossibleSquareWithLines.builder().LineOne(checked).LineTwo(line).squareSize(line.lineLength).build();
+                            if(square.isSquare()) {
+                                actualSquare.add(square);
+                            }
                         }
                     }
                 }
@@ -151,5 +150,59 @@ class PossibleSquareWithLines {
                 .append(" -> ").append(LineTwo.rightPoint).append('\n');
 
         return sb.toString();
+    }
+
+    public boolean isSquare() {
+
+        var points = List.of(
+                LineOne.leftPoint,
+                LineOne.rightPoint,
+                LineTwo.leftPoint,
+                LineTwo.rightPoint
+        );
+
+        // Need exactly 4 corners
+        if (new HashSet<>(points).size() != 4) {
+            return false;
+        }
+
+        ArrayList<Integer> distances = new ArrayList<>(6);
+
+        for (int i = 0; i < points.size(); i++) {
+            for (int j = i + 1; j < points.size(); j++) {
+                distances.add(distanceSquared(points.get(i), points.get(j)));
+            }
+        }
+
+        Collections.sort(distances);
+
+        int side = distances.get(0);
+
+        if (side == 0) {
+            return false;
+        }
+
+        // 4 equal sides
+        if (distances.get(1) != side ||
+                distances.get(2) != side ||
+                distances.get(3) != side) {
+            return false;
+        }
+
+        // 2 equal diagonals
+        if (!distances.get(4).equals(distances.get(5))) {
+            return false;
+        }
+
+        // Square (not rhombus):
+        // diagonal² = 2 * side²
+        return distances.get(4) == 2 * side;
+    }
+
+    private int distanceSquared(TreePoint a, TreePoint b) {
+        int dx = a.x() - b.x();
+        int dy = a.y() - b.y();
+
+        return dx * dx + dy * dy;
     }
 }
