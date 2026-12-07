@@ -1,4 +1,4 @@
-package gf.aoc.twentysix.day3;
+package gf.aoc.twentysix.Day3;
 
 import gf.aoc.twentysix.Day;
 import lombok.Builder;
